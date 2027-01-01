@@ -9,11 +9,18 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.2.1"
+      - name: Check the upload is complete
+        run: |
+          count=$(find . -name '*.java' | wc -l)
+          echo "Found $count of 29 Java files"
+          test "$count" -eq 29
       - name: Build
         run: |
-          cd "$(dirname "$(find . -name gradlew | head -1)")"
-          chmod +x gradlew
-          ./gradlew build
+          cd "$(dirname "$(find . -name build.gradle | head -1)")"
+          gradle build
       - uses: actions/upload-artifact@v4
         with:
           name: speedforce-jar
